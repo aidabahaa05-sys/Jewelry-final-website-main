@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Rings</title>
+    <link rel="stylesheet" href="/Css/productsGrid.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+  </head>
+  <body>
+    <%- include('../partials/header') %>
+
+    <div class="collection-header">
+      <img
+        src="/Images/homepageImg/rings-bg.jpg"
+        class="collection-image"
+        alt="Rings"
+      />
+    </div>
+
+    <h1 class="section-title">Rings</h1>
+
+    <div class="product-grid">
+      <% products.forEach(product => { %>
+      <a href="/product/<%= product._id %>" class="product-item-link">
+        <div class="product-item">
+          <img
+            class="product-image"
+            src="<%= product.imageSrc %>"
+            alt="<%= product.name %>"
+          />
+          <% if (product.hoverImageSrc) { %>
+          <img
+            class="product-hover-image"
+            src="<%= product.hoverImageSrc %>"
+            alt="<%= product.name %> Hover"
+          />
+          <% } %>
+          <span class="product-name"><%= product.name %></span>
+          <p class="product-price">LE<%= product.price %></p>
+        </div>
+      </a>
+      <% }) %>
+    </div>
+    <% if (totalPages > 1) { %>
+    <div class="pagination">
+      <% if (hasPrevPage) { %>
+      <a href="?page=<%= currentPage - 1 %>" class="pagination-btn"
+        >&laquo; Previous</a
+      >
+      <% } %> <% for(let i = 1; i <= totalPages; i++) { %>
+      <a
+        href="?page=<%= i %>"
+        class="pagination-btn <%= i === currentPage ? 'active' : '' %>"
+        ><%= i %></a
+      >
+      <% } %> <% if (hasNextPage) { %>
+      <a href="?page=<%= currentPage + 1 %>" class="pagination-btn"
+        >Next &raquo;</a
+      >
+      <% } %>
+    </div>
+    <% } %>
+
+    <script src="/javasScript/thumbnail.js"></script>
+    <%- include('../partials/footer') %>
+  </body>
+</html>
+

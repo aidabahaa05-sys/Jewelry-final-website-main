@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/Css/faq.css" />
+  <link rel="stylesheet" href="/Css/HeadFoot.css" />
+
+  <!-- Script -->
+  <script src="/Home page/header.js" defer></script>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <div id="header">
+    <%- include('partials/header') %>
+  </div>
+
+  <!-- FAQ Section -->
+  <div class="faq-container">
+    <h2>FREQUENTLY ASKED QUESTIONS</h2>
+  </div>
+
+  <div class="faq1">
+    <h3>
+      <div class="faq-item">
+        <div class="question">What types of gold jewelry do you offer?</div>
+        <div class="answer">We offer a wide range of gold jewelry, including rings, necklaces, bracelets, earrings, and custom pieces.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="question">What karats of gold are available?</div>
+        <div class="answer">Our jewelry is available in 10K, 14K, 18K, and 22K gold, in both yellow and white gold options.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="question">How do I take care of my gold jewelry?</div>
+        <div class="answer">To maintain its shine, clean your gold jewelry with a soft cloth, avoid chemicals, and store it separately to prevent scratches.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="question">Do you offer gold jewelry resizing services?</div>
+        <div class="answer">Yes, we offer resizing services for gold rings and other adjustable gold jewelry pieces.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="question">What is your return policy on gold jewelry?</div>
+        <div class="answer">We accept returns within 30 days of purchase, provided the item is in its original condition and has not been customized.</div>
+      </div>
+    </h3>
+    
+  <!-- Toggle Script -->
+  <script>
+    document.querySelectorAll('.faq-item .question').forEach(item => {
+      item.addEventListener('click', () => {
+        const answer = item.nextElementSibling;
+        answer.style.display = answer.style.display === 'block' ? 'none' : 'block';
+      });
+    });
+  </script>
+
+
+</body>
+
+</html>

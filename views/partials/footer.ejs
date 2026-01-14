@@ -1,0 +1,60 @@
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="heritage">
+    <div class="logo">✦</div>
+    <h2 class="brand">VELORA JEWEL</h2>
+    <p class="tagline">PARIS • 1888</p>
+    <div class="separator"><span>◆</span></div>
+  </div>
+
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3><%= __('quick_links') %></h3>
+      <ul>
+        <li><a href="/categories/earings"><%= __('earrings') %></a></li>
+        <li><a href="/categories/rings"><%= __('rings') %></a></li>
+        <li><a href="/categories/bracelets"><%= __('bracelets') %></a></li>
+        <li><a href="/categories/necklace"><%= __('necklaces') %></a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h3><%= __('contact') %></h3>
+      <ul class="contact-info">
+        <li>13 Place Vendôme</li>
+        <li>75001 Paris, France</li>
+        <li>+33 1 42 61 58 58</li>
+        <li>contact@maisonlumiere.com</li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h3><%= __('services') %></h3>
+      <ul>
+        <li><a href="/refundPolicy"><%= __('refund_policy') %></a></li>
+        <li><a href="/contact-us"><%= __('contact_us') %></a></li>
+        <li><a href="/faq"><%= __('faq') %></a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h3><%= __('newsletter') %></h3>
+      <p><%= __('subscribe_text') %></p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="<%= __('enter_email') %>" />
+        <button type="submit"><%= __('subscribe') %></button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="social-links">
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <a href="#">Pinterest</a>
+    </div>
+    <div class="copyright">
+      © <%= new Date().getFullYear() %> VELORA. <%= __('all_rights_reserved') %>
+    </div>
+  </div>
+</footer>

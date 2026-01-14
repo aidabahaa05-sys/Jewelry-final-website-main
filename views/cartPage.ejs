@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Your Shopping Cart</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="/Css/Add-to-cart.css" />
+    <link rel="stylesheet" href="/Css/HeadFoot.css" />
+  </head>
+  <body>
+    <%- include('partials/header') %>
+
+    <div class="wrapper">
+      <h1>Your Shopping Cart</h1>
+
+      <div class="project">
+        <div class="add">
+          <% if (cartItems && cartItems.length > 0) { %>
+            <% cartItems.forEach((item, index) => { %>
+              <div class="box" data-product-id="<%= item._id %>">
+                <img src="<%= item.image %>" alt="<%= item.name %>" />
+
+                <div class="container">
+                  <div class="product-meta">
+                    <div class="product-info">
+                      <p><strong>Product:</strong> <%= item.name %></p>
+                      <p><strong>Price:</strong> LE <%= item.price.toLocaleString() %></p>
+                    </div>
+                    <span class="product-quantity">
+                      <strong>Quantity:</strong>
+                      <input
+                        type="number"
+                        value="<%= item.quantity %>"
+                        min="1"
+                        class="cart-quantity-input"
+                        data-product-id="<%= item._id %>"
+                      />
+                    </span>
+                  </div>
+
+                  <p class="btn-area">
+                    <i class="fa fa-trash"></i>
+                    <span class="btn2 remove-item-btn" data-product-id="<%= item._id %>">remove</span>
+                  </p>
+                </div>
+              </div>
+
+              <% if (index !== cartItems.length - 1) { %>
+                <hr class="cart-divider" />
+              <% } %>
+            <% }) %>
+          <% } else { %>
+            <p>Your cart is empty.</p>
+
+          <% } %>
+        </div>
+
+        <div class="right-bar">
+          <p><span>Subtotal</span><span>LE <%= subtotal.toLocaleString() %></span></p>
+          <hr />
+          <p><span>Tax (15%)</span><span>LE <%= tax.toLocaleString() %></span></p>
+          <hr />
+          <p><span>Shipping</span><span>LE <%= shipping.toLocaleString() %></span></p>
+          <hr />
+          <p><span>Total</span><span>LE <%= total.toLocaleString() %></span></p>
+          <a href="/order" class="checkout-btn">Checkout</a>
+        </div>
+      </div>
+    </div>
+
+    <%- include('partials/footer') %>
+
+    <script src="/javasScript/Add-to-cart.js"></script>
+  </body>
+</html>

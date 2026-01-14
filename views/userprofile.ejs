@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>My Account</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="/css/userprofile.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-content">
+      <div class="brand">Paris</div>
+      <div class="logout">
+
+        <button onclick="logout()" class="logout-icon-btn" title="Logout">
+          <i class="fas fa-arrow-right-from-bracket"></i>
+        </button>
+      </div>
+  </header>
+
+  <main class="main-content">
+    <h1>My account</h1>
+    <p class="welcome">Welcome back, <strong>
+        <%= user.name %>
+      </strong>!</p>
+
+    <div class="dashboard">
+      <div class="orders-section">
+        <div class="orders-header">
+          <span>MY ORDERS</span>
+          <a href="#" class="view-all-btn">View all ▸</a>
+        </div>
+        <div class="orders-box">
+          <% if (orders && orders.length> 0) { %>
+            <% orders.forEach(order=> { %>
+              <div class="order-item">
+                <div class="order-header">
+                  <span class="order-id">Order #<%= order.orderId %></span>
+                  <span class="order-date">
+                    <%= new Date(order.orderDate).toLocaleDateString() %>
+                  </span>
+                </div>
+                <div class="order-details">
+                  <div class="order-products">
+                    <% order.product_names.forEach((name, index)=> { %>
+                      <span class="product-name">
+                        <%= name %>
+                      </span>
+                      <% if (index < order.product_names.length - 1) { %>, <% } %>
+                          <% }) %>
+                  </div>
+                  <div class="order-status <%= order.status %>">
+                    <%= order.status.charAt(0).toUpperCase() + order.status.slice(1) %>
+                  </div>
+                  <div class="order-total">
+                    Total: LE <%= order.total_price.toLocaleString() %>
+                  </div>
+                </div>
+              </div>
+              <% }) %>
+                <% } else { %>
+                  <div class="order-status">
+                    <div class="order-icon"></div>
+                    <p>You haven't placed any orders yet</p>
+                    <a href="/" class="browse-btn">BROWSE PRODUCTS</a>
+                  </div>
+                  <% } %>
+        </div>
+      </div>
+
+      <div class="email-section">
+        <span class="email-header"> PRIMARY EMAIL</span>
+        <div class="email-details">
+          <p><strong>
+              <%= user.name %>
+            </strong></p>
+          <p class="email-address">
+            <%= user.email %>
+          </p>
+        </div>
+        <button class="edit-btn" onclick="handleEmailEdit()">EDIT EMAIL</button>
+      </div>
+    </div>
+  </main>
+  <div id="editEmailModal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <span onclick="closeEmailModal()" class="close-btn">&times;</span>
+      <h3>Edit Email</h3>
+      <input type="hidden" id="editEmailUserId" value="<%= user._id %>" />
+      <label for="newEmail">New Email:</label>
+      <input type="email" id="newEmail" placeholder="Enter new email" required />
+      <button onclick="submitEmailEdit()">Save Changes</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>© 2025 Fashion Brand. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+  </footer>
+  <!-- <script src="/javasScript/productManagment.js"></script> -->
+  <script src="/javasScript/authentcation.js"></script>
+</body>
+
+</html>

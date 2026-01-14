@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orders</title>
+    <link rel="stylesheet" href="/Css/dashboard.css" />
+  </head>
+
+  <body>
+    <div class="sidebar">
+      <h2>Velora</h2>
+      <hr />
+      <ul>
+        <a href="/dashboard"><li>Dashboard</li></a>
+        <a href="/customers-dashboard"><li>Customers</li></a>
+        <a href="/orders-dashboard"><li>Orders</li></a>
+        <a href="/product-dashboard"><li>Products</li></a>
+        <li>
+          <button onclick="logout()" class="logout-btn">Logout</button>
+        </li>
+      </ul>
+    </div>
+
+    <div class="main">
+      <div class="top">
+        <h1>Orders</h1>
+      </div>
+
+      <div class="search-bar">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search products..."
+          onkeyup="searchTable()"
+        />
+        <!-- Make sure you have this dropdown in your HTML above the orders table -->
+        <select id="statusFilter">
+          <option value="all">All status</option>
+          <option value="pending">Pending</option>
+          <option value="shipped">Shipped</option>
+          <option value="delivered">Delivered</option>
+        </select>
+      </div>
+
+      <div class="orders-container">
+        <h2>Recent Orders</h2>
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Products</th>
+              <th>Date</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (orders && orders.length > 0) { %> <% orders.forEach(order =>
+            { %>
+            <tr
+              data-order-id="<%= order._id %>"
+              data-phone="<%= order.phone %>"
+              data-quantity="<%= order.quantity %>"
+              data-payment_method="<%= order.payment_method %>"
+              data-address="<%= order.shippingAddress.address %>"
+              data-city="<%= order.shippingAddress.city %>"
+              data-state="<%= order.shippingAddress.state %>"
+              data-postalcode="<%= order.shippingAddress.postalCode %>"
+              data-country="<%= order.shippingAddress.country %>"
+              data-user-name="<%= order.user?.name || 'Unknown' %>"
+              data-order-date="<%= order.orderDate.toISOString().split('T')[0] %>"
+              data-products-string="<%= order.product_ids && order.product_ids.length > 0 ? order.product_ids.map(p => p.name).join(', ') : 'No products' %>"
+              data-total-price="<%= order.total_price.toFixed(2) %>"
+            >
+              <td><%= order.orderId %></td>
+              <td><%= order.customerName || "Unknown" %></td>
+              <td>
+                <% if (order.product_names && order.product_names.length > 0) {
+                %> <%= order.product_names.join(", ") %> <% } else { %> No
+                products <% } %>
+              </td>
+              <td><%= order.orderDate.toDateString() %></td>
+              <td>$<%= order.total_price.toFixed(2) %></td>
+              <td>
+                <span class="status-<%= order.status.toLowerCase() %>"
+                  ><%= order.status %></span
+                >
+              </td>
+              <td>
+                <button class="btn edit-btn">Edit</button>
+                <button class="btn delete-btn">Delete</button>
+              </td>
+            </tr>
+            <% }); %> <% } else { %>
+            <tr>
+              <td colspan="7">No orders found.</td>
+            </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Edit Order Modal -->
+    <!-- Edit Order Modal -->
+    <div id="editOrderModal" class="modal" style="display: none">
+      <div class="modal-content order-form-modal">
+        <h2>Edit Order Status</h2>
+        <form id="editOrderForm">
+          <div class="form-grid">
+            <div class="double">
+              <label for="editOrderId">Order ID</label>
+              <input type="text" id="editOrderId" disabled />
+            </div>
+
+            <div class="double">
+              <label for="editCustomerName">Customer Name</label>
+              <input type="text" id="editCustomerName" disabled />
+            </div>
+
+            <div class="double">
+              <label for="editProducts">Product(s)</label>
+              <input type="text" id="editProducts" disabled />
+            </div>
+
+            <div class="double">
+              <label for="editTotalPrice">Total Price</label>
+              <input type="text" id="editTotalPrice" disabled />
+            </div>
+
+            <div class="full">
+              <label for="editShippingAddress">Shipping Address</label>
+              <textarea id="editShippingAddress" disabled></textarea>
+            </div>
+
+            <div class="double">
+              <label for="editStatus">Status</label>
+              <select id="editStatus" required>
+                <option value="shipped">Shipped</option>
+                <option value="delivered">Delivered</option>
+                <option value="pending">Pending</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-buttons">
+            <button type="submit">Save Changes</button>
+            <button type="button" onclick="closeEditOrderForm()">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="/javasScript/orderManagment.js"></script>
+  </body>
+</html>
